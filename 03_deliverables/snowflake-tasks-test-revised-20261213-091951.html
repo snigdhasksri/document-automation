@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snowflake Tasks Test</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --header-bg: #f0f4f8;
+      --accent: #1f6feb;
+      --page-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.25rem 0 0.75rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 1rem; }
+    strong { font-weight: 600; }
+    code {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--header-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--header-bg);
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem; }
+      h1 { font-size: 1.6rem; }
+    }
+    @media print {
+      body { padding: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Snowflake Tasks Test</h1>
+
+    <h2>Overview</h2>
+    <p>Snowflake is a cloud data platform that stores data and runs queries for analytics and applications. A task is a Snowflake object that runs a SQL statement or stored procedure on a defined schedule. Tasks let recurring data work, such as loading, transforming, and cleaning up data, run inside Snowflake without an external scheduler. Tasks can also be chained so that one task runs after another finishes, which makes a sequence of dependent steps possible.</p>
+    <p>When a task fails, is canceled, or is skipped, the data that depends on it can become stale or incomplete. Reports and applications can then show incorrect results without any obvious error at the query level. Tasks that stop running, or that run longer than their schedule allows, can also build up a backlog of work. Administrators need to know quickly which tasks are failing, running long, or not running at all, because the impact of each missed run grows over time.</p>
+    <p>The <strong>Snowflake Tasks Test</strong> connects to the Snowflake server by using the configured host, port, warehouse, and service account credentials. It reports one set of results for each database present in the Snowflake service account being monitored. For each database, the test counts tasks by state, including total, executing, scheduled, succeeded, failed, skipped, and canceled tasks. Administrators can use these counts to confirm that scheduled work runs as planned and to spot failures and backlogs early. Alert conditions depend on the thresholds configured for each measurement, and these should be confirmed against the product's configuration form.</p>
+
+    <h2>Configurable parameters for the Snowflake Tasks test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Test Period</strong></td><td>Specifies how often the test runs and collects data from the Snowflake server. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Host</strong></td><td>The host name or IP address of the Snowflake server that the test monitors.</td></tr>
+          <tr><td><strong>Port</strong></td><td>The port at which the specified host listens. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Warehouse Name</strong></td><td>The name of the Snowflake warehouse that provides the compute for the test's queries. The default value, if any, should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Database Name</strong></td><td>The name of the database that the test uses for its connection. The test reports one set of results for each database present in the service account being monitored. Confirm against the product's configuration form whether this parameter limits the reported databases or only sets the connection context.</td></tr>
+          <tr><td><strong>Username</strong></td><td>The Snowflake user name of the service account that the test uses to connect to the server. The account needs privileges to view task information in the databases being monitored. Confirm the exact privileges against the product's configuration form.</td></tr>
+          <tr><td><strong>Password</strong></td><td>The password of the account specified in the <strong>Username</strong> parameter.</td></tr>
+          <tr><td><strong>Confirm Password</strong></td><td>Enter the same password again to confirm it. The two entries must match.</td></tr>
+          <tr><td><strong>DD Frequency</strong></td><td>Refers to the frequency with which detailed diagnosis measures are generated. The default is <code>1:1</code>, meaning detailed diagnosis is generated for every measurement period.</td></tr>
+          <tr><td><strong>Detailed Diagnosis</strong></td><td>To make diagnosis more efficient and accurate, the monitoring agent embeds an optional detailed diagnostic capability. With this capability, the agent can dynamically run diagnostics when the test detects a problem, and report the root cause in the detailed diagnosis view. Set this flag to On to enable the detailed diagnosis capability for this test, or Off to disable it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Measurements made by the Snowflake Tasks test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Measurement</th><th>Description</th><th>Measurement Unit</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Total tasks</strong></td><td>The total number of tasks in the database being reported on.</td><td>Number</td><td>Use this count as the baseline for the database's task inventory. A sudden drop may mean that tasks were dropped or suspended, and a sudden rise may mean that tasks were added. Investigate any change that you did not expect.</td></tr>
+          <tr><td><strong>Executing Tasks</strong></td><td>The number of tasks that are running at the time of measurement.</td><td>Number</td><td>A small count that changes with the schedule is normal. A count that stays high for long periods may mean that tasks are running longer than their schedule allows, or that the warehouse is too small for the workload. Check the run times of the tasks and the size of the warehouse.</td></tr>
+          <tr><td><strong>Scheduled tasks</strong></td><td>The number of tasks that are waiting for their next scheduled run.</td><td>Number</td><td>The count should stay steady while the tasks are active. A count lower than expected may mean that tasks are suspended. Compare the count with the expected task inventory, and resume any suspended tasks that should be running.</td></tr>
+          <tr><td><strong>Succeeded tasks</strong></td><td>The number of task runs that completed successfully.</td><td>Number</td><td>The count should stay steady and match the task schedule. A drop that is not accompanied by failed or skipped runs may mean that tasks are not being scheduled. Compare this value with the <strong>Scheduled tasks</strong> measurement.</td></tr>
+          <tr><td><strong>Failed Tasks</strong></td><td>The number of task runs that ended with an error.</td><td>Number</td><td>The normal value is zero. Any value above zero needs attention. Review the error for each failed run in the Snowflake task history, and correct the underlying SQL statement, permissions, or data issue. Consult detailed diagnosis for this measurement if it is available in your monitoring interface.</td></tr>
+          <tr><td><strong>Skipped Tasks</strong></td><td>The number of scheduled task runs that were skipped.</td><td>Number</td><td>The normal value is zero. A skipped run often means that the previous run of the same task was still executing when the next run was due. Investigate the long-running task, and reduce its run time or adjust its schedule.</td></tr>
+          <tr><td><strong>Canceled tasks</strong></td><td>The number of task runs that were canceled.</td><td>Number</td><td>Canceled runs are expected only when someone cancels them on purpose. If the value is above zero without a known cause, check whether a task was canceled manually or stopped because it exceeded its allowed run time.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
