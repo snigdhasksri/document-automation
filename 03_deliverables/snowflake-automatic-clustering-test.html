@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snowflake Automatic Clustering Test</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --header-bg: #f0f4f8;
+      --accent: #1f6feb;
+      --page-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.25rem 0 0.75rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 1rem; }
+    strong { font-weight: 600; }
+    code {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--header-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--header-bg);
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem; }
+      h1 { font-size: 1.6rem; }
+    }
+    @media print {
+      body { padding: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Snowflake Automatic Clustering Test</h1>
+
+    <h2>Overview</h2>
+    <p>Snowflake is a cloud data platform that stores data and runs queries for analytics and applications. Clustering organizes the data in a table so that queries can skip data they do not need, which makes them faster. Snowflake's automatic clustering service maintains this organization in the background as data is inserted, updated, and deleted, so administrators do not have to recluster tables by hand. The service uses Snowflake compute credits to do this work.</p>
+    <p>Automatic clustering runs without direct user action, so its cost and its effect on data can grow without anyone noticing. A table with heavy data churn can consume a large number of credits and rewrite a large volume of data, which increases cost and can slow other workloads. Administrators need to know how much clustering work is being done, and whether it is growing faster than expected, so that they can review table design and spending before the impact becomes significant.</p>
+    <p>The <strong>Snowflake Automatic Clustering Test</strong> connects to the Snowflake server by using the configured host, port, warehouse, and service account credentials. It reports one set of results for each database present in the Snowflake service account being monitored. For each database, the test measures the total and average credits used by automatic clustering, the total and average volume of data reclustered, and the total and average number of rows reclustered. Administrators can use these measurements to track clustering cost and workload over time and to identify tables or databases where clustering activity is unusually high. Alert conditions depend on the thresholds configured for each measurement, and these should be confirmed against the product's configuration form.</p>
+
+    <h2>Configurable parameters for the Snowflake Automatic Clustering test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Test Period</strong></td><td>Specifies how often the test runs and collects data from the Snowflake server. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Host</strong></td><td>The host name or IP address of the Snowflake server that the test monitors.</td></tr>
+          <tr><td><strong>Port</strong></td><td>The port at which the specified host listens. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Warehouse Name</strong></td><td>The name of the Snowflake warehouse that provides the compute for the test's queries. The default value, if any, should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Database Name</strong></td><td>The name of the database that the test uses for its connection. The test reports one set of results for each database present in the service account being monitored. Confirm against the product's configuration form whether this parameter limits the reported databases or only sets the connection context.</td></tr>
+          <tr><td><strong>Username</strong></td><td>The Snowflake user name of the service account that the test uses to connect to the server. The account needs privileges to view automatic clustering usage in the databases being monitored. Confirm the exact privileges against the product's configuration form.</td></tr>
+          <tr><td><strong>Password</strong></td><td>The password of the account specified in the <strong>Username</strong> parameter.</td></tr>
+          <tr><td><strong>Confirm Password</strong></td><td>Enter the same password again to confirm it. The two entries must match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Measurements made by the Snowflake Automatic Clustering test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Measurement</th><th>Description</th><th>Measurement Unit</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Total credits used</strong></td><td>The total number of Snowflake credits that automatic clustering used in the database being reported on during the measurement period.</td><td>Number</td><td>This value is the primary measure of clustering cost. Compare it with the expected baseline for the database. A sustained rise without a corresponding change in data volume may mean that tables are being reclustered more often than expected. Review the clustered tables in the database and their data change patterns.</td></tr>
+          <tr><td><strong>Average credits used</strong></td><td>The average number of Snowflake credits that automatic clustering used in the database during the measurement period.</td><td>Number</td><td>Use this value to see the typical clustering cost per unit of work. A rising average alongside a rising total suggests that the clustering workload is growing. Confirm the averaging basis against the product's configuration form.</td></tr>
+          <tr><td><strong>Total data reclustered</strong></td><td>The total volume of data that automatic clustering reorganized in the database during the measurement period.</td><td>Number</td><td>A high value means that clustering rewrote a large amount of data. This is expected for tables with heavy inserts, updates, or deletes. If the value is high for tables that change little, review the clustering keys defined on those tables. Confirm the unit of this measure against the product's configuration form.</td></tr>
+          <tr><td><strong>Average data reclustered</strong></td><td>The average volume of data that automatic clustering reorganized in the database during the measurement period.</td><td>Number</td><td>Use this value to see the typical amount of data reorganized each time clustering runs. A rising average may indicate that tables are becoming less well clustered over time. Confirm the averaging basis against the product's configuration form.</td></tr>
+          <tr><td><strong>Total rows reclustered</strong></td><td>The total number of rows that automatic clustering reorganized in the database during the measurement period.</td><td>Number</td><td>A high value means that clustering moved a large number of rows. Compare this value with <strong>Total data reclustered</strong>. If the number of rows is high but the volume of data is low, the tables may contain many small rows. Investigate any unexpected growth in this value.</td></tr>
+          <tr><td><strong>Average rows reclustered</strong></td><td>The average number of rows that automatic clustering reorganized in the database during the measurement period.</td><td>Number</td><td>Use this value to see the typical number of rows reorganized each time clustering runs. Compare it with <strong>Average data reclustered</strong> to understand the row size of the reclustered data. Confirm the averaging basis against the product's configuration form.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
