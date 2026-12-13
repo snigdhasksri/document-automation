@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snowflake Query Executions Test</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --header-bg: #f0f4f8;
+      --accent: #1f6feb;
+      --page-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.25rem 0 0.75rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 1rem; }
+    strong { font-weight: 600; }
+    code {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--header-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--header-bg);
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem; }
+      h1 { font-size: 1.6rem; }
+    }
+    @media print {
+      body { padding: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Snowflake Query Executions Test</h1>
+
+    <h2>Overview</h2>
+    <p>Snowflake is a cloud data platform that stores data and runs queries for analytics and applications. Queries run on virtual warehouses, which are sets of compute resources that Snowflake bills by usage. Snowflake tracks each query execution through several states, such as running, queued, blocked, and successful, so the state of executions shows how well the workload is being served.</p>
+    <p>Query failures, blocked queries, and long queues slow down the reports, pipelines, and applications that depend on Snowflake. A growing queue or a rising failure count can point to an undersized warehouse, a locked resource, or a faulty query. Administrators need to see these changes early, before users notice delays. They also need to tell failures caused by a service incident apart from failures caused by an error in the query, because each type needs a different response.</p>
+    <p>The <strong>Snowflake Query Executions Test</strong> connects to the Snowflake server by using the configured host, port, warehouse, and service account credentials. It reports one set of results for each database present in the Snowflake service account being monitored. For each database, the test measures the number of query executions in each state: resuming, running, successful, blocked, queued, failed with the incident, and failed with error. Alert conditions depend on the thresholds configured for each measurement, and these should be confirmed against the product's configuration form.</p>
+
+    <h2>Configurable parameters for the Snowflake Query Executions test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Test Period</strong></td><td>Specifies how often the test runs and collects data from the Snowflake server. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Host</strong></td><td>The host name or IP address of the Snowflake server that the test monitors.</td></tr>
+          <tr><td><strong>Port</strong></td><td>The port at which the specified host listens. The default value should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Warehouse Name</strong></td><td>The name of the Snowflake warehouse that provides the compute for the test's queries. The default value, if any, should be confirmed against the product's configuration form.</td></tr>
+          <tr><td><strong>Database Name</strong></td><td>The name of the database that the test uses for its connection. The test reports one set of results for each database present in the service account being monitored. Confirm against the product's configuration form whether this parameter limits the reported databases or only sets the connection context.</td></tr>
+          <tr><td><strong>Username</strong></td><td>The Snowflake user name of the service account that the test uses to connect to the server. The account needs privileges to view query execution history in the databases being monitored. Confirm the exact privileges against the product's configuration form.</td></tr>
+          <tr><td><strong>Password</strong></td><td>The password of the account specified in the <strong>Username</strong> parameter.</td></tr>
+          <tr><td><strong>Confirm Password</strong></td><td>Enter the same password again to confirm it. The two entries must match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Measurements made by the Snowflake Query Executions test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Measurement</th><th>Description</th><th>Measurement Unit</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Resuming</strong></td><td>The number of query executions in the resuming state during the measurement period.</td><td>Number</td><td>This value shows how many query executions are starting again after a pause. A low value is normal. A sustained rise may indicate that the warehouse is suspended and resumed more often than expected, which can add delay to queries. Confirm the exact meaning of this state against the product's configuration form.</td></tr>
+          <tr><td><strong>Running</strong></td><td>The number of query executions in the running state during the measurement period.</td><td>Number</td><td>This value shows the current workload on the warehouse. Compare it with the typical level for the database. A sustained high value can mean that the warehouse is busy or that long-running queries are holding resources. Review the longest-running queries when this value is high.</td></tr>
+          <tr><td><strong>Successful</strong></td><td>The number of query executions that completed successfully during the measurement period.</td><td>Number</td><td>This value shows the work that completed without errors, and it serves as a baseline for the other states. A drop in this value, especially together with a rise in queued, blocked, or failed executions, means that work is not completing as expected.</td></tr>
+          <tr><td><strong>Blocked</strong></td><td>The number of query executions that were blocked during the measurement period.</td><td>Number</td><td>A blocked query execution is waiting for a resource that another operation holds. Investigate any sustained increase in this value. Review the competing operations and the tables they affect.</td></tr>
+          <tr><td><strong>Queued</strong></td><td>The number of query executions that were queued during the measurement period.</td><td>Number</td><td>A queued query execution is waiting for compute resources on the warehouse to become available. A rising value suggests that the warehouse is too small for the workload, or that too many queries run at the same time. Review the warehouse size and concurrency settings, and confirm the thresholds against the product's configuration form.</td></tr>
+          <tr><td><strong>Failed with the incident</strong></td><td>The number of query executions that failed because of a service incident during the measurement period.</td><td>Number</td><td>Failures caused by an incident point to a problem in the Snowflake service or its environment, not in the query itself. Check the status of the Snowflake service and any open incidents. Investigate any increase in this value promptly.</td></tr>
+          <tr><td><strong>Failed with error</strong></td><td>The number of query executions that failed with an error during the measurement period.</td><td>Number</td><td>Errors usually point to a problem in the query, its permissions, or the data that it reads. Review the failed queries and their error messages to find the cause. A rising value that a change in workload does not explain needs prompt review.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
