@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Test Name] Test</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --header-bg: #f0f4f8;
+      --accent: #1f6feb;
+      --page-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.25rem 0 0.75rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 1rem; }
+    strong { font-weight: 600; }
+    code {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--header-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--header-bg);
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem; }
+      h1 { font-size: 1.6rem; }
+    }
+    @media print {
+      body { padding: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>[Test Name] Test</h1>
+
+    <h2>Overview</h2>
+    <p>[Paragraph 1: What the monitored technology is. Describe its role, how it works at a high level, and the benefit it provides. Avoid marketing language.]</p>
+    <p>[Paragraph 2: Why it should be monitored. Describe the operational risk of not monitoring it, such as outages, degraded performance, lost redundancy, or capacity problems. Explain what administrators need to know and why that information is time-sensitive.]</p>
+    <p>[Paragraph 3: How this test monitors it. Describe what the test connects to, what it queries or collects, what it reports, and what alerts it raises. Name the test in bold on first mention, for example <strong>[Test Name]</strong>.]</p>
+
+    <h2>Configurable parameters for the [Test Name] test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Test Period</strong></td><td>How often the test should run.</td></tr>
+          <tr><td><strong>Host</strong></td><td>The IP address or host name of the server that the test monitors.</td></tr>
+          <tr><td><strong>Port</strong></td><td>The port at which the specified host listens. By default, this is <code>[default port]</code>.</td></tr>
+          <tr><td><strong>SSL</strong></td><td>Set this flag to Yes if the server requires SSL connectivity. Set it to No otherwise. By default, this flag is set to No.</td></tr>
+          <tr><td><strong>[Test-specific parameter]</strong></td><td>[Describe what the parameter controls. State the default value, and for Yes/No flags, state both outcomes.]</td></tr>
+          <tr><td><strong>[Test-specific parameter]</strong></td><td>[Description.]</td></tr>
+          <tr><td><strong>DD Frequency</strong></td><td>Refers to the frequency with which detailed diagnosis measures are generated. The default is <code>1:1</code>, meaning detailed diagnosis is generated for every measurement period.</td></tr>
+          <tr><td><strong>Detailed Diagnosis</strong></td><td>To make diagnosis more efficient and accurate, the monitoring agent embeds an optional detailed diagnostic capability. With this capability, the agent can dynamically run diagnostics when the test detects a problem, and report the root cause in the detailed diagnosis view. Set this flag to On to enable the detailed diagnosis capability for this test, or Off to disable it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Measurements made by the [Test Name] test</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Measurement</th><th>Description</th><th>Measurement Unit</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>[Measurement 1]</strong></td><td>[What the measure reports, in one or two sentences.]</td><td>[Unit, for example Number, Mins, Secs, Percent, MB, or Yes/No]</td><td>[Normal value, abnormal value, and the action an administrator should take. For discrete values, state each value and its meaning. Mention detailed diagnosis if it is available for this measure.]</td></tr>
+          <tr><td><strong>[Measurement 2]</strong></td><td>[Description.]</td><td>[Unit]</td><td>[Interpretation.]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

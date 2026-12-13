@@ -1,0 +1,79 @@
+Apply the findings in a style review markdown file to the document it reviewed. Writes a revised copy and a log of what was applied and skipped. Takes the review file path as argument.
+
+Apply Style Review
+
+Implement the findings in a style review file, such as one produced by the microsoft-style-review skill. The original document is never changed. The output is a revised copy plus a log.
+
+Input
+
+The argument is the path to the review file: $ARGUMENTS
+
+If no argument is given, ask for the review file path and stop.
+Resolve relative paths against the current working directory.
+If the review file does not exist, report the path that was tried and stop.
+If the review file has no Findings table, report that and stop.
+If --include-consider is present, apply Consider findings as well. Otherwise apply only Must fix and Should fix findings.
+Steps
+Read the review file. Take the reviewed document's path from the line that starts with **Reviewed file:**. If that path is missing or the file does not exist, ask the user for the document path and stop.
+Read the reviewed document in full.
+Read the Findings table. Each row has a number, a severity, a location, the original text, an issue, and a suggested revision.
+For each row to apply, follow the matching procedure in Applying a finding.
+Write the revised copy and the log as described in Output.
+Reply with the paths of the two output files and the counts of applied, skipped, and needs-author-input findings. Do not repeat each change in chat.
+Applying a finding
+
+Work on the in-memory text of the reviewed document. Apply findings in the order of their row numbers.
+
+Get the replacement. Use the text in the Suggested revision column. Unescape \| to |. If the suggestion is quoted, use the quoted text without the quotation marks. If the suggestion is a description rather than replacement text, such as "Rewrite as a numbered list", do not guess. Mark the finding as needs author input.
+Get the original. Use the text in the Original text column without its surrounding quotation marks. Unescape \| to |. Ignore any ... that marks an omitted part; if the original text contains ..., mark the finding as needs author input.
+Locate it. Search for the original text in the document. For HTML, search the raw file, and allow the text to be split by markup only when the split is in the same paragraph or cell. Do not match text inside <style> or <script>.
+Check uniqueness. If the original text occurs exactly once, replace it with the suggested text. If it occurs more than once, and the finding's location names a section, replace only the occurrence inside that section. If that still does not identify one occurrence, skip the finding and mark it as needs author input.
+Check the result. For HTML, confirm the replacement does not introduce <, >, or & that would break markup. Escape them as &lt;, &gt;, and &amp; when they are plain text.
+Record the outcome. Each finding ends as one of:
+Applied: replaced as suggested.
+Skipped: the finding is Consider and --include-consider was not given, or the suggestion is identical to the original text.
+Not found: the original text does not occur in the document. Report the row.
+Needs author input: the suggestion is a description, the original is ambiguous, or the revision would need a fact the document does not provide.
+
+Never invent wording to resolve a finding. Never apply a change outside the quoted original text. Never change the review file.
+
+Questions for the author
+
+Do not act on items under "Questions for the author". List them in the log as open items.
+
+Output
+
+Write two files, using the same timestamp for both. Get the timestamp at the moment of writing with date +%Y%m%d-%H%M%S.
+
+Revised document: in the same folder as the reviewed document. Name it as the reviewed file's name without its extension, then -revised-, then the timestamp, then the original extension. Example: db2-purescale-members-test-revised-20261212-180000.html.
+Application log: in the review-comments folder beside the review file. Name it as the review file's name without its extension, then -applied-, then the timestamp, then .md. Example: db2-purescale-members-test-review-20261212-115600-applied-20261212-180000.md.
+
+Never overwrite an existing file. Never modify the original document or the review file.
+
+Use this format for the log:
+
+markdown
+# Review application log: <document file name>
+
+- **Review file:** <path>
+- **Reviewed document:** <path>
+- **Revised document:** <path>
+- **Applied on:** <YYYY-MM-DD HH:MM>
+- **Results:** Applied: <n>, Skipped: <n>, Not found: <n>, Needs author input: <n>
+
+## Changes
+
+| # | Severity | Location | Before | After | Result |
+|---|---|---|---|---|---|
+| 1 | Should fix | Overview, paragraph 2 | "e.g." | "for example" | Applied |
+
+## Open items
+
+- <Each finding marked Not found or Needs author input, with the reason. Include each question for the author. Write "None" if there are none.>
+
+Escape pipe characters inside table cells as \|.
+
+Rules
+Apply only the replacements the review file specifies. Do not fix anything else you notice in the document.
+Keep each row in the log in review-file order.
+If applying one finding would make another finding's original text stop matching, apply the first, then mark the second as Not found.
